@@ -6,16 +6,16 @@ A Git finishing skill for Codex, Claude Code, Antigravity, and other Agent Skill
 
 ## What it does
 
-`gitwork` is a mandatory Git finishing gate for every implementation task in an actual project context. Regardless of technology stack, project type, size, existing contents, or Git status, it should trigger whenever a task is expected to create, modify, rename, or delete files in a desktop local project, CLI session directory, or IDE workspace, even when the user never mentions Git or commits. Empty and non-Git folders can still be projects; frontend, backend, CLI, library, script, demo, and prototype work are non-exhaustive examples only.
+`gitwork` is a mandatory Git finishing gate for every implementation task in an actual project context. Having this skill enabled acts as the user's standing authorization to auto-commit qualifying tasks unless the user explicitly opts out; regardless of technology stack, project type, size, existing contents, or Git status, it should trigger and create an isolated commit whenever a task creates, modifies, renames, or deletes files in a desktop local project, CLI session directory, or IDE workspace, even when the user never mentions Git or commits. Empty and non-Git folders can still be projects; frontend, backend, CLI, library, script, demo, and prototype work are non-exhaustive examples only.
 
 Desktop standalone chats also have folders, but their automatic workspaces live under `~/Documents/Codex/YYYY-MM-DD/<chat-name>`. Those directories do not implicitly trigger `gitwork`; they opt in only when the user explicitly invokes `$gitwork` or requests Git operations for that chat folder. It will:
 
 - Confirm the runtime project root for the current surface: the desktop local project's primary folder, or the CLI/IDE session directory or open workspace, without guessing another path.
 - Initialize Git with `main` when the selected project has no repository, after reviewing the existing files for safety.
-- Record the Git state before work begins and preserve existing staged or uncommitted changes.
+- Record the Git state before work begins and preserve existing staged or uncommitted changes; unrelated dirty, untracked, or staged files do not block committing, because task changes are isolated non-interactively via explicit path staging, `git add -N` + `git commit --only`, or `git apply --cached`.
 - Stage and commit only the changes produced by the current task after implementation and verification.
 - Write commit subjects as `<type>: <Chinese description>`, such as `fix: 修复登录状态丢失问题`.
-- Skip the automatic commit and explain why when the task changes cannot be isolated safely.
+- Skip the automatic commit only for genuine unisolatable conflicts (such as overlapping edits or pre-existing staged edits in the same file) and explain the exact conflicting path(s) and reason.
 
 It does not run for Q&A, planning, reviews, tasks with no file changes, or default desktop standalone-chat directories. It also does not push, rewrite history, bypass Git hooks, or mix unrelated changes into a commit.
 

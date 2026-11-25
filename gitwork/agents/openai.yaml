@@ -1,6 +1,6 @@
 interface:
   display_name: "Gitwork"
-  short_description: "为所选文件夹内所有项目文件改动强制执行安全 Git 收尾"
-  default_prompt: "使用 $gitwork 作为实际项目文件改动的强制 Git 收尾流程；桌面端自动创建在 ~/Documents/Codex/日期/聊天名称 下的独立聊天目录默认跳过，除非我显式要求 Git。"
+  short_description: "为项目文件改动自动执行隔离且安全的 Git 提交收尾"
+  default_prompt: "使用 $gitwork 作为实际项目文件改动的默认自动 Git 收尾流程：启用本 skill 即视为我已授权在验证完成后自动隔离并提交本次任务改动（除非我明确说明不提交）；即使仓库已有其他未提交改动也应安全隔离提交；桌面端自动创建在 ~/Documents/Codex/日期/聊天名称 下的独立聊天目录默认跳过，除非我显式要求 Git。"
 policy:
   allow_implicit_invocation: true
