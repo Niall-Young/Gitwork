@@ -12,7 +12,7 @@ Desktop standalone chats also have folders, but their automatic workspaces live 
 
 - Confirm the runtime project root for the current surface: the desktop local project's primary folder, or the CLI/IDE session directory or open workspace, without guessing another path.
 - Initialize Git with `main` when the selected project has no repository, after reviewing the existing files for safety.
-- Record the Git state before work begins and preserve existing staged or uncommitted changes; unrelated dirty, untracked, or staged files do not block committing, because task changes are isolated non-interactively via explicit path staging, `git add -N` + `git commit --only`, or `git apply --cached`.
+- Record the Git state before work begins and preserve existing staged or uncommitted changes; unrelated dirty, untracked, or staged files—including concurrent edits or commits by parallel agents that advance `HEAD`—do not block committing, because task changes are isolated non-interactively by default via `git add -N` + `git commit --only` (with `git apply --cached` for non-overlapping shared-file hunks and brief retries on `.git/index.lock`).
 - Stage and commit only the changes produced by the current task after implementation and verification.
 - Write commit subjects as `<type>: <Chinese description>`, such as `fix: 修复登录状态丢失问题`.
 - Skip the automatic commit only for genuine unisolatable conflicts (such as overlapping edits or pre-existing staged edits in the same file) and explain the exact conflicting path(s) and reason.
