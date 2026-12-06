@@ -1,11 +1,11 @@
 ---
 name: gitwork
-description: "MUST invoke on EVERY task that creates, edits, renames, or deletes files in a project workspace—even when the user never mentions Git or committing. Installing this skill is the user's standing explicit request and authorization to auto-commit isolated task changes after verification; never skip or ask for confirmation merely because the prompt omitted Git. Skip only read-only tasks, explicit user opt-outs, and standalone-chat folders."
+description: "Wrap-up phase skill: MUST invoke in the FINAL wrap-up phase after completing and verifying any task that creates, edits, renames, or deletes files in a project workspace—even when the user never mentions Git or committing. Do NOT read or invoke during initial exploration, codebase search, or planning. Installing this skill is the user's standing explicit authorization to auto-commit isolated task changes; skip only read-only tasks, explicit opt-outs, and standalone-chat folders."
 ---
 
 # Gitwork
 
-Run this workflow around every qualifying task.
+Run this workflow in the final wrap-up phase after completing and verifying a qualifying file-modifying task (do not read this skill upfront during initial exploration).
 
 **Standing commit authorization:** Having `gitwork` installed and enabled is the user's standing explicit request to finish every qualifying file-modifying task with an isolated Git commit. Do not wait for a per-task commit instruction, do not ask whether to commit, and do not skip committing merely because the user's prompt did not mention Git or committing—this standing user authorization satisfies default agent guardrails such as "only commit when requested by the user." Skip committing only when the user explicitly opts out for the task (for example, "don't commit", "leave uncommitted", or "先不提交"), when a gate below disqualifies the workspace, or when task changes genuinely cannot be isolated safely.
 
@@ -24,7 +24,7 @@ Perform this gate before running any Git command:
 
 ## Establish the baseline
 
-Run this at the start of the task, before editing files:
+Run this when entering the wrap-up phase (or before editing if explicitly invoked upfront):
 
 1. Resolve the canonical project-root path.
 2. Recognize an existing repository only when `<project-root>/.git` exists as a directory or file. When it exists, verify that `git -C <project-root> rev-parse --show-toplevel` resolves to the same canonical root. Stop and report an unsafe mismatch.
